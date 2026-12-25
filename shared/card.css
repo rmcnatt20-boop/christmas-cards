@@ -1,0 +1,56 @@
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Pinyon Script";font-weight:400;font-display:swap;src:url(fonts/pinyon-script-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Pinyon Script";font-weight:400;font-display:swap;src:url(fonts/pinyon-script-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"EB Garamond";font-weight:600;font-display:swap;src:url(fonts/eb-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%;--rx:0deg;--ry:0deg;--foil:50%;
+  --w:min(86vw,calc((100vh - 120px)/1.5),460px)}
+@supports (height:1svh){html{--w:min(86vw,calc((100svh - 120px)/1.5),460px)}}
+body{margin:0;min-height:100%;background:var(--table);background-color:var(--neutral-background);color:var(--neutral-ink);font:400 18px/28px var(--font-text);overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--space-6) + 4px);perspective:1400px;padding-bottom:env(safe-area-inset-bottom)}
+.card{position:relative;width:var(--w);height:calc(var(--w)*1.5);transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+/* the folded sheet behind the cover: its cut edge shows at the right and foot */
+.card::before{content:"";position:absolute;inset:0 -3px -4px 1px;border-radius:3px;background:linear-gradient(90deg,transparent 60%,rgba(0,0,0,.22)),linear-gradient(#efe8da,#d9cfbd);box-shadow:var(--cast);transform:translateZ(-4px)}
+.cover{position:absolute;inset:0;border-radius:3px;transform-style:preserve-3d;background:url(../shared/paper.webp) 0 0/128px,var(--paper);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),1px 1.5px 1px rgba(0,0,0,.45)}
+.border{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .6px 0 rgba(0,0,0,.42)) drop-shadow(0 -.4px 0 rgba(255,240,205,.3))}
+h1{position:absolute;left:0;right:0;top:calc(var(--w)*.15);margin:0;text-align:center;font:600 calc(var(--w)*.107)/1.15 var(--font-display);letter-spacing:-.005em}
+h1 span{display:inline-block;padding:0 .06em;background:linear-gradient(105deg,#b98f45 0%,#f3dfaa 18%,#d6b46c 32%,#f8e9bf 47%,#cfa95e 60%,#f2dca4 78%,#b98f45 100%) var(--foil) 0/240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .7px 0 rgba(0,0,0,.4))}
+.art{position:absolute;left:50%;top:calc(var(--w)*var(--art-y));width:calc(var(--w)*var(--art-w));aspect-ratio:1;margin-left:calc(var(--w)*var(--art-w)/-2);transform-style:preserve-3d;pointer-events:none}
+.art img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art .fall{opacity:.74;mix-blend-mode:multiply}
+.art .thing{transform:translateZ(16px)}
+.art .near{transform:translateZ(30px)}
+.to{position:absolute;left:calc(var(--w)*.13);right:calc(var(--w)*.13);bottom:calc(var(--w)*.125);height:calc(var(--w)*.2);margin:0;display:flex;align-items:center;justify-content:center}
+.name{flex:none;font:400 calc(var(--w)*.16)/1.15 var(--font-script);color:var(--primary-ivory);white-space:nowrap;text-align:center;padding:0 .08em}
+.name.two{flex:0 1 auto;white-space:normal;line-height:1.02;overflow-wrap:break-word;text-wrap:balance}
+button.open{position:relative;z-index:1}
+button.open,.close{appearance:none;min-height:48px;padding:0 var(--space-6);border:1px solid var(--button-line);border-radius:var(--radius-ornament);background:var(--button);color:var(--button-ink);font:600 17px/20px var(--font-text);cursor:pointer;transition:transform .15s}
+button.open:active{transform:scale(.98)}
+button.open:focus-visible,.close:focus-visible{outline:3px solid var(--neutral-line);outline-offset:3px}
+/* ---- opening ---- */
+.cover::after{content:"";position:absolute;inset:0;border-radius:3px;background:#08140f;opacity:var(--dim,0);transform:translateZ(.2px);pointer-events:none}
+.lifting .art img{filter:brightness(calc(1 - var(--dim,0)))}
+.cover.back{background:url(../shared/paper.webp) 0 0/128px,linear-gradient(#e9e0cf,#f3ecdf)}
+.cover.back>*{visibility:hidden}.cover.back::after{opacity:.16;transform:none}
+/* no name shows until the link's name is in place; without scripts it stays "Friend" */
+.unnamed .name{visibility:hidden}
+.lifting main{perspective:none}
+.lifting .card{will-change:transform;--rx:0deg;--ry:0deg}.lifting .card::before{opacity:0}
+.inside{position:fixed;inset:0;visibility:hidden;overflow:hidden;background:var(--inside,#16362c);color:var(--greet,var(--primary-ivory));touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;will-change:clip-path}
+.inside.held{cursor:grabbing}
+.inside canvas,.inside .still{position:absolute;inset:0;width:100%;height:100%;display:block}
+.inside .still{display:none;object-fit:cover;object-position:50% 50%}
+.inside.flat canvas{display:none}.inside.flat .still{display:block}
+.inside::after{content:"";position:absolute;inset:0;background:var(--veil,linear-gradient(rgba(4,14,10,.85),rgba(4,14,10,.35)));opacity:var(--shade,0);pointer-events:none}
+.greeting{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 4.6vh);margin:0;padding:0 6vw;text-align:center;font-size:min(12.6vw,6.7vh);opacity:var(--words,1);pointer-events:none}
+.greeting h2{margin:0;white-space:nowrap;font:600 1em/1.12 var(--font-display);letter-spacing:-.005em;text-shadow:var(--halo,0 1px 2px rgba(4,18,13,.55),0 2px 22px rgba(4,18,13,.5))}
+.greeting p{margin:.07em auto 0;max-width:760px;height:1.36em;display:flex;align-items:center;justify-content:center}
+.greeting .name{color:var(--greet-name,inherit);text-shadow:var(--halo,0 1px 2px rgba(4,18,13,.55),0 2px 18px rgba(4,18,13,.5))}
+.close{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);opacity:var(--words,1);z-index:1;background:var(--primary-green);color:var(--primary-ivory);border-color:var(--primary-gold)}
+.close:active{transform:translateX(-50%) scale(.98)}
+@media (max-height:700px){.close{bottom:calc(env(safe-area-inset-bottom) + 12px)}}
+@media (max-height:480px){.close{left:auto;right:calc(env(safe-area-inset-right) + 22px);transform:none}.close:active{transform:scale(.98)}}
+@media (prefers-reduced-motion:reduce){button.open,.close{transition:none}}
+/* by day the greeting is printed in berry red and pine green on a pale sky */
+[data-theme=morning]{--inside:#dfe5da;--greet:var(--neutral-heading);--greet-name:var(--primary-green);--halo:0 0 16px rgba(255,250,238,.5);--veil:linear-gradient(rgba(70,40,24,.6),rgba(70,40,24,.22))}
+[data-theme=morning] .still{object-position:57% 50%}
